@@ -2202,3 +2202,95 @@ button {
   }
 }
 
+/* ==========================================================================
+   S5MedSols Logo & Trauma Hero Refinements
+   ========================================================================== */
+.brand-logo-wrap {
+  display: inline-flex;
+  align-items: center;
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 0.28rem 0.65rem;
+  box-shadow: 0 2px 10px rgba(4, 21, 48, 0.25);
+  transition: transform 0.2s ease;
+}
+
+.brand:hover .brand-logo-wrap {
+  transform: translateY(-1px);
+}
+
+.brand-logo-img {
+  height: 36px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.footer-logo-wrap {
+  display: inline-flex;
+  align-items: center;
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 0.35rem 0.75rem;
+  flex-shrink: 0;
+}
+
+.footer-logo-img {
+  height: 38px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+/* Full non-abbreviated title sizing on the Trauma Rescue tab */
+.hero-title-full {
+  font-size: clamp(2.05rem, 3.85vw, 3.1rem);
+  font-style: normal;
+  letter-spacing: -0.02em;
+  line-height: 1.14;
+  margin-bottom: 1rem;
+}
+
+/* Ensure the right-side hero tagline stays readable over the diagonal background */
+.hero-ecg-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0 0 0.9rem auto;
+  padding: 0.38rem 0.85rem;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(18, 86, 201, 0.16);
+  border-radius: var(--radius-pill);
+  color: var(--navy-900);
+  box-shadow: var(--shadow-sm);
+  float: right;
+}
+
+.hero-card-frame {
+  clear: both;
+}
+
+@media (max-width: 960px) {
+  .hero-ecg-label {
+    float: none;
+    margin: 0 0 0.85rem 0;
+    color: var(--navy-900);
+  }
+}
+
+@media (max-width: 520px) {
+  .brand-logo-img {
+    height: 30px;
+  }
+
+  .brand-logo-wrap {
+    padding: 0.22rem 0.5rem;
+  }
+
+  .topic-tab {
+    padding: 0.34rem 0.62rem;
+    font-size: 0.76rem;
+  }
+}
+
+

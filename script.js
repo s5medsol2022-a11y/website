@@ -195,7 +195,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       try {
         const formData = new FormData(form);
-        formData.set("subject", `S5 MedSol Inquiry (${interest}) — ${name}`);
+        formData.set("subject", `S5MedSols Inquiry (${interest}) — ${name}`);
 
         const response = await fetch("https://api.web3forms.com/submit", {
           method: "POST",
@@ -267,7 +267,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (updateHash) {
-      const targetHash = topic === "microplastics" ? "#microplastics" : "#home";
+      const targetHash = topic === "microplastics" ? "#microplastics" : "#trauma-rescue";
       if (window.location.hash !== targetHash) {
         history.replaceState(null, "", targetHash);
       }
@@ -300,12 +300,13 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Support direct hash links (#microplastics or #mp-*)
+  // Support direct hash links (#trauma / #aitr / #specs / etc.); default to Microplastics
   const initialHash = window.location.hash.replace("#", "");
-  if (initialHash === "microplastics" || initialHash.startsWith("mp-")) {
-    activateTab("microplastics", { scrollTop: false, updateHash: false });
-  } else {
+  const traumaHashes = ["home", "aitr", "trauma", "capabilities", "specs", "architecture", "advantages", "applications", "plan"];
+  if (traumaHashes.includes(initialHash)) {
     activateTab("aitr", { scrollTop: false, updateHash: false });
+  } else {
+    activateTab("microplastics", { scrollTop: false, updateHash: false });
   }
 
   // Interactive Microplastics Closed-Loop Workflow inspector
