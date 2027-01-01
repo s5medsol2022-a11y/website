@@ -153,12 +153,21 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // Static-friendly contact form handler
+  // Live contact form handler via Web3Forms
   const form = document.getElementById("contactForm");
   const feedback = document.getElementById("formFeedback");
+  const submitBtn = document.getElementById("contactSubmitBtn");
+
+  function showFormError(msg) {
+    feedback.textContent = msg;
+    feedback.className = "form-feedback show";
+    feedback.style.background = "#fef2f2";
+    feedback.style.color = "#991b1b";
+    feedback.style.border = "1px solid #fecaca";
+  }
 
   if (form && feedback) {
-    form.addEventListener("submit", (e) => {
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const name = form.name.value.trim();
       const email = form.email.value.trim();
@@ -166,22 +175,52 @@ document.addEventListener("DOMContentLoaded", () => {
       const message = form.message.value.trim();
 
       if (!name || !email || !message) {
-        feedback.textContent = "Please fill in your name, email address, and message.";
-        feedback.className = "form-feedback show";
-        feedback.style.background = "#fef2f2";
-        feedback.style.color = "#991b1b";
-        feedback.style.border = "1px solid #fecaca";
+        showFormError("Please fill in your name, email address, and message.");
         return;
       }
 
-      // Reset custom error styles and show confirmation
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showFormError("Please enter a valid email address.");
+        return;
+      }
+
+      const defaultBtnText = submitBtn ? submitBtn.textContent : "Send Inquiry";
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Sending...";
+      }
+
       feedback.removeAttribute("style");
-      feedback.className = "form-feedback show success";
-      feedback.innerHTML =
-        `Thank you, <strong>${escapeHtml(name)}</strong>! Your inquiry regarding ` +
-        `<em>${escapeHtml(interest)}</em> is ready. Connect Formspree, Web3Forms, or Netlify Forms in ` +
-        `<code>index.html</code> to receive live submissions by email.`;
-      form.reset();
+      feedback.className = "form-feedback";
+
+      try {
+        const formData = new FormData(form);
+        formData.set("subject", `S5 MedSol Inquiry (${interest}) — ${name}`);
+
+        const response = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          body: formData
+        });
+        const data = await response.json();
+
+        if (response.ok && data.success) {
+          feedback.removeAttribute("style");
+          feedback.className = "form-feedback show success";
+          feedback.innerHTML =
+            `Thank you, <strong>${escapeHtml(name)}</strong>! Your inquiry regarding ` +
+            `<em>${escapeHtml(interest)}</em> has been sent. We'll get back to you soon.`;
+          form.reset();
+        } else {
+          showFormError(data.message || "Could not send your inquiry. Please try again.");
+        }
+      } catch (err) {
+        showFormError("Network error while sending your inquiry. Please check your connection and try again.");
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = defaultBtnText;
+        }
+      }
     });
   }
 

@@ -1142,7 +1142,11 @@
             </button>
           </div>
 
-          <form class="contact-form reveal" id="contactForm" novalidate>
+          <form class="contact-form reveal" id="contactForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
+            <input type="hidden" name="access_key" value="f5e04a5a-f9cf-4dc3-8b8e-2ed7e36c4e9a" />
+            <input type="hidden" name="subject" value="New Inquiry — S5 MedSol Website" />
+            <input type="hidden" name="from_name" value="S5 MedSol Website" />
+            <input type="checkbox" name="botcheck" style="display:none;" tabindex="-1" autocomplete="off" />
             <div class="form-row">
               <div class="form-group">
                 <label for="name">Full Name</label>
@@ -1168,7 +1172,7 @@
               <label for="message">Message</label>
               <textarea id="message" name="message" rows="4" placeholder="Tell us about your inquiry or partnership idea..." required></textarea>
             </div>
-            <button type="submit" class="btn btn-primary" style="width:100%;">Send Inquiry</button>
+            <button type="submit" class="btn btn-primary" id="contactSubmitBtn" style="width:100%;">Send Inquiry</button>
             <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
           </form>
         </div>
