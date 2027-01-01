@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AITR-01 — AI Integrated Trauma Rescue &amp; Diagnostic Platform</title>
-  <meta name="description" content="AITR-01 is a smart, robotic and AI-powered trauma rescue and diagnostic platform designed to lift, transport, monitor, and assess patients with speed and accuracy." />
-  <meta property="og:title" content="AITR-01 — AI Integrated Trauma Rescue &amp; Diagnostic Platform" />
-  <meta property="og:description" content="Lift • Assess • Treat • Save Lives. Robotic patient lifting, dual ultrasound with AI assistance, vital signs monitoring, and smart electric mobility." />
+  <title>S5 MedSol — AITR-01 &amp; Microplastics Innovation Platform</title>
+  <meta name="description" content="Explore S5 MedSol innovations: AITR-01 AI Integrated Trauma Rescue &amp; Diagnostic Platform and Real-Time Microplastics Detection &amp; Removal." />
+  <meta property="og:title" content="S5 MedSol — AITR-01 &amp; Microplastics Innovation Platform" />
+  <meta property="og:description" content="Medical rescue robotics (AITR-01) and real-time microplastics sensing &amp; closed-loop water treatment research." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="assets/aitr01-hero.jpg" />
   <meta name="theme-color" content="#072149" />
@@ -20,7 +20,7 @@
   <!-- Sticky Header -->
   <header class="site-header" id="siteHeader">
     <div class="container nav-inner">
-      <a href="#home" class="brand" aria-label="AITR-01 Home">
+      <a href="#home" class="brand" data-tab-target="aitr" aria-label="S5 MedSol Home">
         <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
           <rect width="64" height="64" rx="14" fill="#0e3a7e" stroke="#38bdf8" stroke-width="2" />
           <path d="M10 35h10l5-13 7 23 6-16 4 6h12" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
@@ -28,10 +28,20 @@
           <path d="M44.5 18c2.2-2.6 4.8-3.1 7.1-3.1-.4 3.1-2 5.5-4.8 6-1.2.2-2.3-.5-2.3-2.9Z" fill="#dcfce7" />
         </svg>
         <span class="brand-text">
-          <span class="brand-name">AITR-01</span>
-          <span class="brand-sub">Trauma Rescue &amp; Diagnostics</span>
+          <span class="brand-name">S5 MedSol</span>
+          <span class="brand-sub">Health &amp; Environmental Tech</span>
         </span>
       </a>
+
+      <!-- Topic Tab Switcher -->
+      <div class="topic-tabs" role="tablist" aria-label="Platform topics">
+        <button type="button" class="topic-tab is-active" id="tabBtnAitr" role="tab" aria-selected="true" aria-controls="tab-aitr" data-tab-target="aitr">
+          AITR-01
+        </button>
+        <button type="button" class="topic-tab" id="tabBtnMp" role="tab" aria-selected="false" aria-controls="tab-microplastics" data-tab-target="microplastics">
+          Microplastics
+        </button>
+      </div>
 
       <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
@@ -40,17 +50,23 @@
       </button>
 
       <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
-        <a href="#capabilities">Capabilities</a>
-        <a href="#specs">Features &amp; Specs</a>
-        <a href="#architecture">Architecture</a>
-        <a href="#applications">Applications</a>
-        <a href="#plan">Plan</a>
+        <a href="#capabilities" data-nav-topic="aitr">Capabilities</a>
+        <a href="#specs" data-nav-topic="aitr">Specs</a>
+        <a href="#architecture" data-nav-topic="aitr">Architecture</a>
+        <a href="#mp-overview" data-nav-topic="microplastics" hidden>Overview</a>
+        <a href="#mp-evidence" data-nav-topic="microplastics" hidden>Evidence</a>
+        <a href="#mp-workflow" data-nav-topic="microplastics" hidden>System Flow</a>
+        <a href="#mp-compare" data-nav-topic="microplastics" hidden>Comparison</a>
         <a href="#contact" class="nav-cta">Inquire</a>
       </nav>
     </div>
   </header>
 
   <main>
+    <!-- ================================================================
+         TAB 1: AITR-01 Trauma Rescue & Diagnostic Platform
+         ================================================================ -->
+    <div id="tab-aitr" class="tab-panel is-active" role="tabpanel" aria-labelledby="tabBtnAitr">
     <!-- Hero Section -->
     <section class="hero" id="home">
       <div class="container hero-grid">
@@ -598,14 +614,509 @@
       </div>
     </section>
 
-    <!-- Contact / Inquiry -->
-    <section class="section" id="contact">
+    </div>
+    <!-- END TAB 1: AITR-01 -->
+
+    <!-- ================================================================
+         TAB 2: Microplastics Detection & Removal
+         ================================================================ -->
+    <div id="tab-microplastics" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnMp" hidden>
+      <!-- Microplastics Hero -->
+      <section class="mp-hero" id="mp-home">
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <div class="hero-eyebrow mp-eyebrow">
+              <span class="pulse-dot mp-dot" aria-hidden="true"></span>
+              Environmental Water-Tech R&amp;D
+            </div>
+            <h1 class="mp-hero-title">Real-Time Microplastics Detection &amp; Removal</h1>
+            <p class="mp-hero-subtitle">Stain-free multi-frequency impedance sensing, polarised imaging &amp; sensor-controlled electrocoagulation</p>
+            <p class="hero-description">
+              Microplastics smaller than 5 mm now permeate rivers, deep borewells, drinking water, and seafood. Our research concept replaces slow lab-only testing with live, on-site detection that actively controls water treatment energy and removal performance.
+            </p>
+            <div class="hero-actions">
+              <a href="#mp-workflow" class="btn mp-btn-primary">
+                Explore Closed-Loop Flow
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M13 5l7 7-7 7" />
+                </svg>
+              </a>
+              <a href="#mp-evidence" class="btn btn-ghost-light">
+                Regional &amp; Global Evidence
+              </a>
+            </div>
+            <div class="hero-eco-pill">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5eead4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+              </svg>
+              <span>Measure Live • Dose Smart • Verify Every Litre</span>
+            </div>
+          </div>
+
+          <div class="hero-media">
+            <div class="mp-hero-visual">
+              <svg viewBox="0 0 540 270" fill="none" aria-label="Conceptual schematic of dual-mode microplastics detection and closed-loop electrocoagulation">
+                <defs>
+                  <linearGradient id="mpPipe" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.35" />
+                    <stop offset="50%" stop-color="#14b8a6" stop-opacity="0.48" />
+                    <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.35" />
+                  </linearGradient>
+                </defs>
+                <!-- Water Flow Channel -->
+                <rect x="20" y="92" width="500" height="58" rx="12" fill="url(#mpPipe)" stroke="#5eead4" stroke-opacity="0.55" stroke-width="2" />
+                <!-- Flow arrows -->
+                <path d="M36 121h28m-8-7 8 7-8 7" stroke="#e0f2fe" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M472 121h28m-8-7 8 7-8 7" stroke="#e0f2fe" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <!-- Microplastic vs organic dots -->
+                <circle cx="96" cy="112" r="4" fill="#fbbf24" />
+                <circle cx="112" cy="130" r="3" fill="#4ade80" />
+                <circle cx="145" cy="118" r="4.5" fill="#fbbf24" />
+                <circle cx="215" cy="126" r="3.5" fill="#4ade80" />
+                <circle cx="330" cy="118" r="5" fill="#99f6e4" fill-opacity="0.5" stroke="#fbbf24" stroke-width="1.5" />
+                <circle cx="348" cy="128" r="4" fill="#99f6e4" fill-opacity="0.5" stroke="#fbbf24" stroke-width="1.5" />
+                <!-- Pre-filter -->
+                <rect x="70" y="84" width="12" height="74" rx="4" fill="#f59e0b" />
+                <text x="76" y="72" text-anchor="middle" fill="#fde68a" font-size="11" font-weight="700" font-family="Inter, sans-serif">5 mm</text>
+                <!-- Inlet Sensor -->
+                <rect x="128" y="68" width="90" height="106" rx="10" fill="#063747" fill-opacity="0.88" stroke="#2dd4bf" stroke-width="2" />
+                <text x="173" y="57" text-anchor="middle" fill="#99f6e4" font-size="11" font-weight="700" font-family="Inter, sans-serif">INLET SENSOR</text>
+                <line x1="150" y1="84" x2="150" y2="158" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="4 3" />
+                <line x1="196" y1="84" x2="196" y2="158" stroke="#a78bfa" stroke-width="2.5" stroke-dasharray="4 3" />
+                <text x="173" y="188" text-anchor="middle" fill="#cbd5e1" font-size="9.5" font-family="Inter, sans-serif">Impedance + Polarised</text>
+                <!-- Coagulation Chamber -->
+                <rect x="242" y="72" width="112" height="98" rx="10" fill="#0c4a6e" fill-opacity="0.85" stroke="#38bdf8" stroke-width="2" />
+                <text x="298" y="57" text-anchor="middle" fill="#bae6fd" font-size="11" font-weight="700" font-family="Inter, sans-serif">COAGULATION (Al)</text>
+                <rect x="262" y="96" width="6" height="50" rx="2" fill="#e2e8f0" />
+                <rect x="284" y="96" width="6" height="50" rx="2" fill="#94a3b8" />
+                <rect x="306" y="96" width="6" height="50" rx="2" fill="#e2e8f0" />
+                <rect x="328" y="96" width="6" height="50" rx="2" fill="#94a3b8" />
+                <text x="298" y="188" text-anchor="middle" fill="#cbd5e1" font-size="9.5" font-family="Inter, sans-serif">I = f(load, flow)</text>
+                <!-- Outlet Sensor -->
+                <rect x="378" y="68" width="84" height="106" rx="10" fill="#063747" fill-opacity="0.88" stroke="#4ade80" stroke-width="2" />
+                <text x="420" y="57" text-anchor="middle" fill="#bbf7d0" font-size="11" font-weight="700" font-family="Inter, sans-serif">OUTLET CHECK</text>
+                <path d="M402 121l11 11 22-24" stroke="#4ade80" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+                <text x="420" y="188" text-anchor="middle" fill="#cbd5e1" font-size="9.5" font-family="Inter, sans-serif">Verified Removal</text>
+                <!-- Closed-loop Feedback Controller -->
+                <path d="M173 196v30h58M420 196v30h-58M298 206v-36" stroke="#2dd4bf" stroke-width="2.2" stroke-dasharray="5 4" fill="none" />
+                <rect x="231" y="206" width="134" height="42" rx="10" fill="#0f766e" stroke="#99f6e4" stroke-width="1.8" />
+                <text x="298" y="224" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700" font-family="Inter, sans-serif">EDGE CONTROLLER</text>
+                <text x="298" y="239" text-anchor="middle" fill="#ccfbf1" font-size="9.5" font-family="Inter, sans-serif">ML Fusion + PID Loop</text>
+              </svg>
+            </div>
+            <div class="mp-mini-stats">
+              <div class="mp-mini-stat">
+                <strong>&lt; 5 mm</strong>
+                <span>Microplastic Definition</span>
+              </div>
+              <div class="mp-mini-stat">
+                <strong>20 µm – 1 mm</strong>
+                <span>Target Detection Range</span>
+              </div>
+              <div class="mp-mini-stat">
+                <strong>99.24%</strong>
+                <span>EC Peak Removal (Lab Ref.)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Global Overview & WHO Context -->
+      <section class="section" id="mp-overview">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-tag teal">Global Challenge</span>
+            <h2 class="section-title">What Are Microplastics &amp; Why Detection Matters</h2>
+            <p class="section-desc">Synthesized from World Health Organization (WHO), UNEP reviews, and real-world monitoring challenges identified in our R&amp;D disclosure.</p>
+          </div>
+
+          <div class="mp-stat-grid reveal">
+            <div class="mp-stat-card">
+              <strong>1 µm – 5 mm</strong>
+              <h3>Particle Size Range</h3>
+              <p>Solid plastic fragments, fibres, and beads below 5 mm. Particles smaller than 1 µm are classified as <strong>nanoplastics</strong>.</p>
+            </div>
+            <div class="mp-stat-card">
+              <strong>0 – 1,000+</strong>
+              <h3>Freshwater Counts (/L)</h3>
+              <p>Global reviews report wide particle counts per litre in rivers, lakes, and groundwater due to non-standardized sampling methods.</p>
+            </div>
+            <div class="mp-stat-card">
+              <strong>0 – 10,000</strong>
+              <h3>Tap &amp; Bottled Water (/L)</h3>
+              <p>WHO notes bottled water counts can increase from packaging degradation, plastic caps, and handling during filling.</p>
+            </div>
+            <div class="mp-stat-card">
+              <strong>&gt; 90%</strong>
+              <h3>Advanced Plant Removal</h3>
+              <p>Conventional tertiary and membrane filtration plants can remove over 90% of microplastics—yet most lack live inline counters.</p>
+            </div>
+          </div>
+
+          <div class="mp-pillars-grid reveal">
+            <article class="mp-pillar">
+              <h3>1. Physical Hazards</h3>
+              <p>Larger particles (&gt;150 µm) are generally excreted directly. Smaller microplastics and nanoplastics (&lt;1 µm) have greater theoretical potential to cross the gut wall into tissues, though human exposure data remains limited.</p>
+            </article>
+            <article class="mp-pillar amber-top">
+              <h3>2. Chemical Hazards</h3>
+              <p>Plastics may carry manufacturing additives (plasticizers, flame retardants), unreacted monomers, and adsorbed environmental pollutants such as heavy metals or persistent organic compounds that could leach in the digestive tract.</p>
+            </article>
+            <article class="mp-pillar purple-top">
+              <h3>3. Microbial Biofilms</h3>
+              <p>Microplastic surfaces act as floating substrates for specialized microbial communities (biofilms), potentially transporting pathogens through aquatic ecosystems and water distribution systems.</p>
+            </article>
+          </div>
+
+          <div class="mp-note-banner reveal">
+            <strong>WHO &amp; UNEP Perspective:</strong> Based on currently available (limited) data, the WHO assesses the immediate risk to human health from microplastics in drinking water as <strong>low</strong> compared with urgent microbial pathogens. However, both WHO and UNEP call for <strong>standardized, affordable monitoring methods</strong> and upstream reduction of plastic pollution—because today, slow lab pipelines (light microscopy, organic digestion, then FTIR or Raman spectroscopy) leave hatcheries, drinking-water units, and treatment plants running blind.
+          </div>
+        </div>
+      </section>
+
+      <!-- Regional Evidence: Mangalore Coast & Karnataka Borewells -->
+      <section class="section section-alt" id="mp-evidence">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-tag teal">Regional Evidence</span>
+            <h2 class="section-title">From Mangaluru’s Coast to Karnataka’s Deep Borewells</h2>
+            <p class="section-desc">Peer-reviewed studies highlight how microplastics enter both coastal seafood chains and subterranean drinking-water sources in Karnataka.</p>
+          </div>
+
+          <div class="dual-grid">
+            <!-- Ponyfish Study -->
+            <article class="panel-card reveal">
+              <div class="panel-header mp-panel-header-teal">
+                <h3>Mangaluru Coast Ponyfish Study</h3>
+                <span class="panel-badge">Marine Pollution Bulletin</span>
+              </div>
+              <div class="panel-body">
+                <p style="font-size:0.92rem; color:var(--text-secondary); margin-bottom:0.85rem;">
+                  Study of commercial ponyfish (<em>Deveximentum insidiator</em>) caught off the Mangaluru coast (southeastern Arabian Sea) found microplastics not only in the digestive tract, but across edible and reproductive tissues:
+                </p>
+
+                <div class="mp-chart" aria-label="Microplastic organ distribution in Mangaluru ponyfish">
+                  <div class="mp-bar-row">
+                    <div class="mp-bar-label"><span>Gut (Highest Load)</span><span>31.8%</span></div>
+                    <div class="mp-bar-track"><div class="mp-bar-fill" style="width:31.8%;"></div></div>
+                  </div>
+                  <div class="mp-bar-row">
+                    <div class="mp-bar-label"><span>Muscle (Edible Tissue)</span><span>25.71%</span></div>
+                    <div class="mp-bar-track"><div class="mp-bar-fill f2" style="width:25.71%;"></div></div>
+                  </div>
+                  <div class="mp-bar-row">
+                    <div class="mp-bar-label"><span>Gills (Respiration Contact)</span><span>23.83%</span></div>
+                    <div class="mp-bar-track"><div class="mp-bar-fill f3" style="width:23.83%;"></div></div>
+                  </div>
+                  <div class="mp-bar-row">
+                    <div class="mp-bar-label"><span>Gonads</span><span>18.62%</span></div>
+                    <div class="mp-bar-track"><div class="mp-bar-fill f4" style="width:18.62%;"></div></div>
+                  </div>
+                </div>
+
+                <ul class="mp-kv-list">
+                  <li><span>Average particles per fish</span><strong>28.21 MP / fish</strong></li>
+                  <li><span>Surrounding water column</span><strong>2.97 MP / L</strong></li>
+                  <li><span>Dominant shape &amp; size</span><strong>99.32% fibres (11 – 100 µm)</strong></li>
+                  <li><span>Dominant polymer</span><strong>Polypropylene (PP)</strong></li>
+                </ul>
+                <p class="mp-source-line">Source: Manipal Institute of Technology (MAHE) &amp; collaborators, Marine Pollution Bulletin.</p>
+              </div>
+            </article>
+
+            <!-- Karnataka Borewells Study -->
+            <article class="panel-card reveal">
+              <div class="panel-header mp-panel-header-sky">
+                <h3>Karnataka Deep Borewells Study</h3>
+                <span class="panel-badge">IISc Bengaluru &amp; VIT</span>
+              </div>
+              <div class="panel-body">
+                <p style="font-size:0.92rem; color:var(--text-secondary); margin-bottom:0.9rem;">
+                  Sampling across eastern Karnataka (<strong>Tumakuru, Ballari, Raichur, Chikkaballapur, Koppal, and Kolar</strong>) challenged the assumption that deep hard-rock aquifers are naturally shielded from surface plastic pollution.
+                </p>
+
+                <ul class="mp-kv-list">
+                  <li><span>Borewell depth sampled</span><strong>60 – 100 metres</strong></li>
+                  <li><span>Initial detection rate</span><strong>10 of 11 sites</strong></li>
+                  <li><span>Observed concentration</span><strong>Up to 3 MP / L</strong></li>
+                  <li><span>Typical particle size</span><strong>&lt; 1,000 µm</strong></li>
+                  <li><span>Estimated human intake</span><strong>~1,100 MP / year</strong></li>
+                </ul>
+
+                <p style="font-size:0.84rem; font-weight:600; color:var(--navy-900); margin-top:1.1rem;">Polymers Identified via FTIR:</p>
+                <div class="mp-polymer-tags" aria-label="Identified plastic polymers">
+                  <span class="mp-polymer-tag">PE</span>
+                  <span class="mp-polymer-tag">PP</span>
+                  <span class="mp-polymer-tag">PS</span>
+                  <span class="mp-polymer-tag">PET</span>
+                  <span class="mp-polymer-tag">LDPE / HDPE</span>
+                  <span class="mp-polymer-tag">PA</span>
+                  <span class="mp-polymer-tag absent" title="No PVC detected despite PVC well linings">PVC (Absent)</span>
+                </div>
+                <p style="font-size:0.84rem; color:var(--text-secondary);">
+                  Notably, <strong>no PVC</strong> particles were detected despite PVC pipe linings—pointing to surface waste, agricultural mulch films, and fishing gear seeping down through rock fractures.
+                </p>
+                <p class="mp-source-line">Source: IISc Bengaluru &amp; VIT groundwater sampling (2024–2025).</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Core Scientific Principles (from R&D Disclosure) -->
+      <section class="section" id="mp-principles">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-tag teal">R&amp;D Technology</span>
+            <h2 class="section-title">How Our Proposed Platform Works</h2>
+            <p class="section-desc">Designed to run unattended, stain-free, and affordably in the field—combining dual-mode sensing with live feedback treatment control.</p>
+          </div>
+
+          <div class="capabilities-grid">
+            <article class="cap-card cap-blue reveal">
+              <div class="cap-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 12h4l3-7 4 14 3-7h6" />
+                </svg>
+              </div>
+              <h3>Multi-Frequency Impedance</h3>
+              <p>Based on the Coulter principle using affordable kHz–low MHz electronics (instead of 500 MHz lab rigs) to size particles from ΔZ.</p>
+            </article>
+
+            <article class="cap-card cap-teal reveal">
+              <div class="cap-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M8 12h8M12 8v8" />
+                </svg>
+              </div>
+              <h3>Dielectric Discrimination</h3>
+              <p>Via Maxwell–Wagner dispersion, conductive biological cells shift response across frequencies while insulating plastics remain constant.</p>
+            </article>
+
+            <article class="cap-card cap-purple reveal">
+              <div class="cap-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="4" />
+                  <path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3" />
+                </svg>
+              </div>
+              <h3>Polarised-Light Imaging</h3>
+              <p>Semi-crystalline polymers rotate polarised light and brighten between crossed polarisers, cutting false counts from sand and algae. No Nile Red dyes needed.</p>
+            </article>
+
+            <article class="cap-card cap-orange reveal">
+              <div class="cap-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />
+                </svg>
+              </div>
+              <h3>Adaptive Electrocoagulation</h3>
+              <p>Aluminium anodes generate Al(OH)₃ flocs (Faraday’s law) to trap particles. Live current scaling saves energy, electrode wear, and sludge, with periodic polarity reversal.</p>
+            </article>
+
+            <article class="cap-card cap-green reveal">
+              <div class="cap-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 3v18h18" />
+                  <path d="m7 14 4-4 3 3 6-6" />
+                </svg>
+              </div>
+              <h3>ML Fusion &amp; Verified Output</h3>
+              <p>Compact ML classifiers fuse impedance and optical features per particle. Outlet sensing logs verified removal, size distribution, and energy per litre.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Closed-Loop Workflow -->
+      <section class="section section-alt" id="mp-workflow">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-tag teal">Interactive Flow</span>
+            <h2 class="section-title">Closed-Loop System Workflow</h2>
+            <p class="section-desc">Unlike fixed-dose treatment systems, both inlet load and outlet verification continuously guide the electrocoagulation current.</p>
+          </div>
+
+          <div class="mp-flow-wrapper reveal">
+            <div class="mp-flow-track" role="group" aria-label="Microplastics closed-loop workflow">
+              <button type="button" class="mp-step-btn" data-mp-step="prefilter">
+                <span class="mp-step-num">1</span>
+                <strong>Pre-Filter</strong>
+                <small>5 mm coarse screen at measured flow</small>
+              </button>
+              <button type="button" class="mp-step-btn" data-mp-step="inlet">
+                <span class="mp-step-num">2</span>
+                <strong>Inlet Sensor</strong>
+                <small>Dual-freq impedance + crossed polarisers</small>
+              </button>
+              <button type="button" class="mp-step-btn" data-mp-step="coagulation">
+                <span class="mp-step-num">3</span>
+                <strong>Coagulation</strong>
+                <small>Al-electrode chamber forms Al(OH)₃ flocs</small>
+              </button>
+              <button type="button" class="mp-step-btn" data-mp-step="separation">
+                <span class="mp-step-num">4</span>
+                <strong>Separation</strong>
+                <small>Settling, skimming or cartridge filter</small>
+              </button>
+              <button type="button" class="mp-step-btn" data-mp-step="outlet">
+                <span class="mp-step-num">5</span>
+                <strong>Outlet Sensor</strong>
+                <small>Verifies count below set threshold</small>
+              </button>
+            </div>
+
+            <div class="mp-feedback-bar">
+              <button type="button" class="mp-controller-btn is-active" data-mp-step="controller">
+                <span class="ai-chip" style="width:44px;height:44px;font-size:0.95rem;border-radius:12px;" aria-hidden="true">ML</span>
+                <span>
+                  <strong>Edge Controller — ML Fusion &amp; PID Feedback</strong>
+                  <small>Computes particles/L, sets I = f(load, flow), reverses electrode polarity &amp; logs energy/L</small>
+                </span>
+              </button>
+            </div>
+
+            <div style="text-align:center;">
+              <span class="mp-loop-caption">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
+                  <path d="M21 3v5h-5" />
+                </svg>
+                Closed-loop feedback links Inlet Sensor &amp; Outlet Sensor directly to the Coagulation current
+              </span>
+            </div>
+
+            <div class="arch-detail" aria-live="polite" style="margin-top:1.25rem;">
+              <div>
+                <div class="arch-detail-tag" id="mpDetailTag" style="color:var(--teal-600);">Control Core</div>
+                <h4 id="mpDetailTitle">Edge Controller (ML Fusion &amp; PID)</h4>
+                <p id="mpDetailDesc">Extracts particle size (ΔZ), high-to-low frequency ratio, birefringence brightness, and shape class to label each particle as plastic or non-plastic. Calculates live load (particles/L), adjusts coagulation current I = f(load, flow), triggers periodic polarity reversal to reduce passivation, and logs energy-per-litre metrics.</p>
+              </div>
+              <span class="arch-hint">Click any stage to inspect</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Comparison Table & Applications -->
+      <section class="section" id="mp-compare">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-tag teal">Benchmarking</span>
+            <h2 class="section-title">How It Compares to Existing Methods</h2>
+            <p class="section-desc">Bridging the gap between expensive laboratory characterization and fixed-dose treatment systems.</p>
+          </div>
+
+          <div class="mp-table-wrap reveal">
+            <table class="mp-compare-table" aria-label="Comparison of microplastic detection and removal approaches">
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th>Lab Pipeline (FTIR / Raman / Nile Red)</th>
+                  <th>High-Freq Impedance (Butement et al., 2024)</th>
+                  <th>Fixed Electrocoagulation (Perren et al., 2018)</th>
+                  <th class="highlight-col">Proposed Integrated System</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Real-Time On-Site</th>
+                  <td>No — slow lab sampling &amp; digestion</td>
+                  <td>Lab-based cytometer setup</td>
+                  <td>Treatment only (no inline sensor)</td>
+                  <td class="highlight-col">Yes — live inlet &amp; outlet sensing</td>
+                </tr>
+                <tr>
+                  <th scope="row">Stain / Reagent Free</th>
+                  <td>Often needs dyes (e.g. Nile Red)</td>
+                  <td>Yes</td>
+                  <td>Electrolyte / fixed Al dose</td>
+                  <td class="highlight-col">Yes — unattended, no dyes</td>
+                </tr>
+                <tr>
+                  <th scope="row">Electronics / Range</th>
+                  <td>Costly FTIR / Raman optics</td>
+                  <td>Up to 500 MHz (&lt;10 µm, seawater)</td>
+                  <td>Fixed current (11 A/m² optimal)</td>
+                  <td class="highlight-col">kHz–low MHz (20 µm – 1 mm)</td>
+                </tr>
+                <tr>
+                  <th scope="row">Active Removal</th>
+                  <td>Detection only</td>
+                  <td>Detection only</td>
+                  <td>Yes — 99.24% peak at pH 7.5</td>
+                  <td class="highlight-col">Yes — sensor-controlled dosing</td>
+                </tr>
+                <tr>
+                  <th scope="row">Verified Outlet</th>
+                  <td>Delayed batch report</td>
+                  <td>No outlet verification</td>
+                  <td>No live feedback loop</td>
+                  <td class="highlight-col">Yes — measured removal &amp; energy/L</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="mp-apps-grid reveal" style="margin-top:2.25rem;">
+            <article class="mp-app-card">
+              <h3>Drinking-Water Plants</h3>
+              <p>Continuous monitoring and adaptive treatment verification for packaged and municipal drinking-water units.</p>
+            </article>
+            <article class="mp-app-card">
+              <h3>Aquaculture &amp; Hatcheries</h3>
+              <p>Protects coastal hatcheries and farmed species by flagging incoming fibre loads before water intake.</p>
+            </article>
+            <article class="mp-app-card">
+              <h3>Wastewater &amp; ETPs</h3>
+              <p>Reduces wasted power and electrode sludge by scaling electrocoagulation current only when loads spike.</p>
+            </article>
+            <article class="mp-app-card">
+              <h3>Standalone Field Detector</h3>
+              <p>Modular sensing-only variant (impedance + optical cell + controller) for rapid borewell and river audits.</p>
+            </article>
+          </div>
+
+          <div class="mp-sources reveal">
+            <h4>Scientific Sources &amp; References</h4>
+            <ul>
+              <li>World Health Organization (WHO) &amp; UN Water — <em>Microplastics in Drinking-Water</em> global review and health risk assessment.</li>
+              <li>Perren, W., Wojtasik, A., &amp; Cai, Q. (2018) — <em>Removal of Microbeads from Wastewater Using Electrocoagulation</em>, <strong>ACS Omega</strong> (peak 99.24% removal at pH 7.5; &gt;90% across pH 3–10).</li>
+              <li>Butement et al. (2024) — <em>Discrimination of Microplastics and Phytoplankton Using Impedance Cytometry</em>, <strong>ACS Sensors</strong> (DOI: 10.1021/acssensors.4c01353).</li>
+              <li>Aghel et al. (2024) — <em>A Droplet-Based Microfluidic Impedance Flow Cytometer for Detection of Micropollutants in Water</em>, <strong>Environments</strong>.</li>
+              <li>Manipal Institute of Technology (MAHE) &amp; collaborators — Mangaluru coast ponyfish (<em>Deveximentum insidiator</em>) microplastics study, <strong>Marine Pollution Bulletin</strong>.</li>
+              <li>IISc Bengaluru &amp; VIT (2024–2025) — Deep groundwater borewell microplastics investigation across eastern Karnataka.</li>
+            </ul>
+          </div>
+
+          <div class="mp-disclaimer reveal">
+            <strong>R&amp;D Disclosure Note:</strong> This page summarizes the environmental problem, published peer-reviewed benchmarks, and high-level concept overview for educational and collaboration purposes. Detailed patent claim sets and personal inventor contact information are intentionally withheld prior to formal IPR filing clearance.
+          </div>
+
+          <div class="mp-cta-box reveal">
+            <div>
+              <h3>Interested in Water-Tech R&amp;D or Pilot Testing?</h3>
+              <p>Connect with us for academic collaborations, groundwater or hatchery pilot evaluations, or prototyping discussions.</p>
+            </div>
+            <a href="#contact" class="btn btn-secondary" data-preset-interest="Microplastics Detection & Removal R&D">
+              Collaborate With Us
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+    <!-- END TAB 2: Microplastics -->
+
+    <!-- Shared Contact / Inquiry -->
+    <section class="section section-alt" id="contact">
       <div class="container">
         <div class="contact-layout">
           <div class="contact-info reveal">
             <span class="section-tag">Get In Touch</span>
-            <h3>Collaborate on the AITR-01 Prototype</h3>
-            <p>Interested in clinical trials, research partnerships, hospital deployment, or sponsoring the 6-month prototype build? Reach out using the form.</p>
+            <h3>Collaborate on AITR-01 or Microplastics R&amp;D</h3>
+            <p>Interested in clinical trials, research partnerships, hospital or water-treatment deployment, or sponsoring prototype builds? Reach out using the form.</p>
             <div class="contact-list">
               <div class="contact-item">
                 <span class="contact-item-icon" aria-hidden="true">
@@ -627,7 +1138,7 @@
               </div>
             </div>
             <button type="button" class="btn btn-secondary" data-open-poster>
-              View Original Reference Poster
+              View AITR-01 Reference Poster
             </button>
           </div>
 
@@ -645,10 +1156,11 @@
             <div class="form-group">
               <label for="interest">Area of Interest</label>
               <select id="interest" name="interest">
-                <option value="Prototype Collaboration">Prototype Collaboration</option>
+                <option value="AITR-01 Prototype Collaboration">AITR-01 — Prototype Collaboration</option>
+                <option value="Microplastics Detection & Removal R&D">Microplastics — Detection &amp; Removal R&amp;D</option>
                 <option value="Hospital / Clinical Evaluation">Hospital / Clinical Evaluation</option>
+                <option value="Water Plant / Hatchery Pilot">Water Plant / Hatchery Pilot</option>
                 <option value="Funding / Sponsorship">Funding / Sponsorship</option>
-                <option value="Ambulance / Rescue Partnership">Ambulance / Rescue Partnership</option>
                 <option value="General Inquiry">General Inquiry</option>
               </select>
             </div>
@@ -679,17 +1191,16 @@
         </div>
 
         <div class="footer-links">
-          <a href="#capabilities">Capabilities</a>
-          <a href="#specs">Specs</a>
-          <a href="#architecture">Architecture</a>
-          <a href="#plan">Plan</a>
+          <button type="button" class="footer-link-btn" data-tab-target="aitr">AITR-01</button>
+          <button type="button" class="footer-link-btn" data-tab-target="microplastics">Microplastics</button>
+          <a href="#contact">Contact</a>
           <button type="button" class="footer-link-btn" data-open-poster>Poster</button>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <span>&copy; <span id="year">2026</span> AITR-01 Platform. All rights reserved.</span>
-        <em>AITR-01 — Saving Lives, Supporting Nature</em>
+        <span>&copy; <span id="year">2027</span> S5 MedSol. All rights reserved.</span>
+        <em>Saving Lives, Protecting Water, Supporting Nature</em>
       </div>
     </div>
   </footer>

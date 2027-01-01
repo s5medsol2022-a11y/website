@@ -185,6 +185,143 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // Topic Tab Switcher (AITR-01 | Microplastics)
+  const tabButtons = document.querySelectorAll(".topic-tab[data-tab-target]");
+  const tabTriggers = document.querySelectorAll("[data-tab-target]");
+  const tabPanels = {
+    aitr: document.getElementById("tab-aitr"),
+    microplastics: document.getElementById("tab-microplastics")
+  };
+  const topicNavLinks = document.querySelectorAll(".nav-links a[data-nav-topic]");
+
+  function activateTab(topic, { scrollTop = true, updateHash = true } = {}) {
+    if (!tabPanels[topic]) return;
+
+    Object.entries(tabPanels).forEach(([key, panel]) => {
+      const isMatch = key === topic;
+      panel.hidden = !isMatch;
+      panel.classList.toggle("is-active", isMatch);
+    });
+
+    tabButtons.forEach((btn) => {
+      const isMatch = btn.getAttribute("data-tab-target") === topic;
+      btn.classList.toggle("is-active", isMatch);
+      btn.setAttribute("aria-selected", String(isMatch));
+    });
+
+    topicNavLinks.forEach((link) => {
+      link.hidden = link.getAttribute("data-nav-topic") !== topic;
+      link.classList.remove("active");
+    });
+
+    // Ensure reveal animations trigger cleanly inside the newly visible tab
+    tabPanels[topic].querySelectorAll(".reveal").forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 1.15) {
+        el.classList.add("visible");
+      }
+    });
+
+    if (navLinks && menuToggle) {
+      navLinks.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+    }
+
+    if (updateHash) {
+      const targetHash = topic === "microplastics" ? "#microplastics" : "#home";
+      if (window.location.hash !== targetHash) {
+        history.replaceState(null, "", targetHash);
+      }
+    }
+
+    if (scrollTop) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }
+
+  tabTriggers.forEach((el) => {
+    el.addEventListener("click", (e) => {
+      const target = el.getAttribute("data-tab-target");
+      if (!target) return;
+      if (el.tagName === "A") {
+        e.preventDefault();
+      }
+      activateTab(target, { scrollTop: true, updateHash: true });
+    });
+  });
+
+  // Preset contact dropdown interest from CTA buttons
+  document.querySelectorAll("[data-preset-interest]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const select = document.getElementById("interest");
+      const val = btn.getAttribute("data-preset-interest");
+      if (select && val) {
+        select.value = val;
+      }
+    });
+  });
+
+  // Support direct hash links (#microplastics or #mp-*)
+  const initialHash = window.location.hash.replace("#", "");
+  if (initialHash === "microplastics" || initialHash.startsWith("mp-")) {
+    activateTab("microplastics", { scrollTop: false, updateHash: false });
+  } else {
+    activateTab("aitr", { scrollTop: false, updateHash: false });
+  }
+
+  // Interactive Microplastics Closed-Loop Workflow inspector
+  const mpFlowInfo = {
+    prefilter: {
+      tag: "Stage 01 — Intake",
+      title: "5 mm Pre-Filter",
+      desc: "Raw water is pumped through a 5 mm pre-filter at a fixed, measured flow rate to remove coarse debris while allowing microplastics (<5 mm) into the sensing cell."
+    },
+    inlet: {
+      tag: "Stage 02 — Sensing",
+      title: "Inlet Dual-Mode Sensor Cell",
+      desc: "Each particle passing through is measured at two electrical frequencies (magnitude and phase, kHz–low MHz) and imaged between crossed polarisers—requiring zero chemical dyes."
+    },
+    coagulation: {
+      tag: "Stage 03 — Active Treatment",
+      title: "Electrocoagulation Chamber",
+      desc: "Water flows past aluminium anodes governed by Faraday's law. Generated Al(OH)₃ neutralises surface charge and forms flocs that trap microplastic particles. Current scales live with incoming load."
+    },
+    separation: {
+      tag: "Stage 04 — Capture",
+      title: "Floc Separation Stage",
+      desc: "Microplastic-laden flocs are removed continuously by gravity settling and surface skimming, or via a compact cartridge filter stage."
+    },
+    outlet: {
+      tag: "Stage 05 — Verification",
+      title: "Outlet Verification Sensor",
+      desc: "Re-counts remaining particles in the treated water. If above the target limit, the controller increases current or recirculates water; if well below, it lowers current to save energy and electrode life."
+    },
+    controller: {
+      tag: "Control Core",
+      title: "Edge Controller (ML Fusion & PID)",
+      desc: "Extracts particle size (ΔZ), high-to-low frequency ratio, birefringence brightness, and shape class to label each particle as plastic or non-plastic. Calculates live load (particles/L), adjusts coagulation current I = f(load, flow), triggers periodic polarity reversal to reduce passivation, and logs energy-per-litre metrics."
+    }
+  };
+
+  const mpButtons = document.querySelectorAll("[data-mp-step]");
+  const mpTag = document.getElementById("mpDetailTag");
+  const mpTitle = document.getElementById("mpDetailTitle");
+  const mpDesc = document.getElementById("mpDetailDesc");
+
+  mpButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const key = btn.getAttribute("data-mp-step");
+      const info = mpFlowInfo[key];
+      if (!info) return;
+
+      mpButtons.forEach((b) => b.classList.remove("is-active"));
+      btn.classList.add("is-active");
+      mpTag.textContent = info.tag;
+      mpTitle.textContent = info.title;
+      mpDesc.textContent = info.desc;
+    });
+  });
+
   function escapeHtml(str) {
     return str.replace(/[&<>"']/g, (ch) => {
       const map = {
